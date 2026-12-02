@@ -1,13 +1,14 @@
 # Results of this run
 
-Run on 2026-11-30 17:18; 339 seconds. All numbers are recomputed from `data/pitches.csv`.
+Run on 2026-12-02 12:58; 161 seconds. All numbers are recomputed from `data/pitches.csv`.
 
 ## 1. Check against the manuscript
 
-41 of 83 reported numbers reproduced exactly (as rounded in the text).
+40 of 83 reported numbers reproduced exactly (as rounded in the text).
 
 **Mismatches:**
 
+- Pipeline at Work: Correlations of the three negative-word dictionaries: manuscript **.55 to .66**, this run **.55 to .67**
 - Contradiction: Negative words on average (Table 2, M2): b: manuscript **-0.26**, this run **-0.28**
 - Contradiction: Negative words on average (Table 2, M2): p: manuscript **= .015**, this run **= .012**
 - Contradiction: Facial energy x negative words (Table 2, M3): b: manuscript **0.31**, this run **0.30**
@@ -40,8 +41,8 @@ Run on 2026-11-30 17:18; 339 seconds. All numbers are recomputed from `data/pitc
 - Redundancy: Joy, smile, and positive face beyond their index: manuscript **chi2(2) = 3.64, p = .16**, this run **chi2(2) = 3.93, p = .14**
 - Redundancy: Pooled energy x negative words, p: manuscript **= .13**, this run **= .11**
 - Redundancy: Channels apart versus pooled: manuscript **chi2(2) = 7.39, p = .025**, this run **chi2(2) = 7.49, p = .024**
-- Redundancy: Verbal positivity index, p: manuscript **= .40**, this run **= .36**
-- Redundancy: Five verbal measures beyond their index: manuscript **chi2(4) = 3.69, p = .45**, this run **chi2(4) = 3.54, p = .47**
+- Redundancy: Verbal positivity index, p: manuscript **= .40**, this run **= .35**
+- Redundancy: Five verbal measures beyond their index: manuscript **chi2(4) = 3.69, p = .45**, this run **chi2(4) = 3.68, p = .45**
 - Programmatic Account: McFadden pseudo R2: controls, + six cues, + joint term: manuscript **.038, .060, .074**, this run **.040, .063, .077**
 - Programmatic Account: Gain in pseudo R2: joint term against six cues: manuscript **.014 against .022**, this run **.014 against .023**
 - Programmatic Account: LR test, six single cues: manuscript **chi2(6) = 13.05, p = .04**, this run **chi2(6) = 13.29, p = .04**
@@ -56,7 +57,7 @@ Run on 2026-11-30 17:18; 339 seconds. All numbers are recomputed from `data/pitc
 | Pipeline at Work | Pitches, episodes | 457, 116 | 457, 116 | yes |
 | Pipeline at Work | Share funded | 34% | 34% | yes |
 | Pipeline at Work | Share with pitch success (second outcome) | 65% | 65% | yes |
-| Pipeline at Work | Correlations of the three negative-word dictionaries | .55 to .66 | .55 to .66 | yes |
+| Pipeline at Work | Correlations of the three negative-word dictionaries | .55 to .66 | .55 to .67 | **NO** |
 | Pipeline at Work | Verbal arousal: alpha across thirds | .44 | .44 | yes |
 | Contradiction | Facial energy on average (Table 2, M2): b | 0.23 | 0.23 | yes |
 | Contradiction | Facial energy on average (Table 2, M2): p | = .08 | = .08 | yes |
@@ -122,8 +123,8 @@ Run on 2026-11-30 17:18; 339 seconds. All numbers are recomputed from `data/pitc
 | Redundancy | Pooled energy x negative words, p | = .13 | = .11 | **NO** |
 | Redundancy | Channels apart versus pooled | chi2(2) = 7.39, p = .025 | chi2(2) = 7.49, p = .024 | **NO** |
 | Redundancy | Verbal positivity index, b and SE | 0.09, 0.10 | 0.09, 0.10 | yes |
-| Redundancy | Verbal positivity index, p | = .40 | = .36 | **NO** |
-| Redundancy | Five verbal measures beyond their index | chi2(4) = 3.69, p = .45 | chi2(4) = 3.54, p = .47 | **NO** |
+| Redundancy | Verbal positivity index, p | = .40 | = .35 | **NO** |
+| Redundancy | Five verbal measures beyond their index | chi2(4) = 3.69, p = .45 | chi2(4) = 3.68, p = .45 | **NO** |
 | Redundancy | Table 4 note: joy with smile in the two halves | .65 and .66 | .65 and .66 | yes |
 | Redundancy | Table 4 note: joy with positive face in the two halves | .80 and .81 | .80 and .81 | yes |
 | Redundancy | Table 4 note: smile with positive face in the two halves | .69 and .70 | .69 and .70 | yes |
@@ -155,7 +156,7 @@ Unrounded tables against the values behind the manuscript tables (max absolute d
 | Table 6 controls | 22 | 3.6e-01 | 1.2e-01 | 7.9e-01 |
 | Table 6 single | 28 | 6.3e-01 | 1.1e-01 | 9.1e-01 |
 | Table 6 joint | 29 | 6.4e-01 | 1.1e-01 | 8.8e-01 |
-| Table 5 (14 rows) | 56 | 1.3e-02 | 1.3e-02 | 0.0e+00 |
+| Table 5 (14 rows) | 56 | 1.5e-01 | 1.5e-01 | 0.0e+00 |
 
 ## 2. Additional checks (not reported as manuscript numbers)
 
@@ -179,9 +180,9 @@ Unrounded tables against the values behind the manuscript tables (max absolute d
 | Random half B | 0.27 (0.13), p = .034 | 0.66 | 0.12 | 34% | 223 (58) |
 | Episode fixed effects | 0.29 (0.12), p = .017 | 0.56 | -0.10 | 23% | 389 (98) |
 | Second outcome: pitch success | 0.19 (0.08), p = .016 | 0.27 | -0.15 | 8% | 457 (116) |
-| Negative words: VADER | 0.34 (0.11), p = .002 | 0.62 | -0.14 | 34% | 457 (116) |
+| Negative words: VADER | 0.48 (0.13), p < .001 | 0.83 | -0.28 | 37% | 457 (116) |
 | Negative words: NRC | 0.27 (0.10), p = .006 | 0.54 | -0.11 | 30% | 457 (116) |
-| Negative words: average of the three dictionaries | 0.36 (0.11), p < .001 | 0.68 | -0.19 | 35% | 457 (116) |
+| Negative words: average of the three dictionaries | 0.40 (0.11), p < .001 | 0.75 | -0.21 | 35% | 457 (116) |
 | Word vectors: low verbal enthusiasm | 0.24 (0.10), p = .019 | 0.51 | -0.11 | 39% | 457 (116) |
 | Facial arousal net of mouth opening | 0.24 (0.09), p = .009 | 0.41 | -0.12 | 23% | 457 (116) |
 | Adding content controls | 0.27 (0.10), p = .008 | 0.60 | 0.01 | 35% | 457 (116) |

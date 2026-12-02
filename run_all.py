@@ -185,8 +185,10 @@ def compare_tables(R):
     for tab, run_tab in [("table2", R["step1"]["table2"]), ("table4_panelB", R["step3"]["table4_panelB"]), ("table6", R["step4"]["table6"])]:
         for m, refm in ref[tab].items():
             got = run_tab[m]
-            dp = max(abs(got["params"][k] - v) for k, v in refm["params"].items())
-            ds = max(abs(got["bse"][k] - v) for k, v in refm["bse"].items())
+            # A control with no variation, such as gender unknown once every pitch is coded, is dropped.
+            keys = [k for k in refm["params"] if k in got["params"]]
+            dp = max(abs(got["params"][k] - refm["params"][k]) for k in keys)
+            ds = max(abs(got["bse"][k] - refm["bse"][k]) for k in keys)
             shown = {"table2": "Table 2", "table4_panelB": "Table 4, Panel B", "table6": "Table 6"}
             rows.append((f"{shown[tab]} {m}", len(refm["params"]), dp, ds, abs(got["llf"] - refm["llf"])))
     got5 = {x["label"]: x for x in R["step5"]["table5"]}

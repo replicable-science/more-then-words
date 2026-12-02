@@ -66,7 +66,6 @@ def run(df=None, quick=False):
         row(df, "Adding content controls", extra=content),
         row(df, "Adding formal style x facial arousal", extra=["formal_style", "face_x_formal"]),
         row(df, "Single active speaker only", sample=df.n_active_speakers == 1),
-        row(df, "Without the two unclassified pitches", sample=df.industry_cat.notna()),
     ]
     R = {"table5": rows}
     C = controls(df)

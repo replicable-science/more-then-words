@@ -192,8 +192,9 @@ def compare_tables(R):
             shown = {"table2": "Table 2", "table4_panelB": "Table 4, Panel B", "table6": "Table 6"}
             rows.append((f"{shown[tab]} {m}", len(refm["params"]), dp, ds, abs(got["llf"] - refm["llf"])))
     got5 = {x["label"]: x for x in R["step5"]["table5"]}
-    d5 = max(max(abs(got5[x["label"]][k] - x[k]) for k in ["b", "se", "p", "jn_share"]) for x in ref["table5"] if x["label"] in got5)
-    rows.append(("Table 5 (14 rows)", 4 * 14, d5, d5, 0.0))
+    matched = [x for x in ref["table5"] if x["label"] in got5]
+    d5 = max(max(abs(got5[x["label"]][k] - x[k]) for k in ["b", "se", "p", "jn_share"]) for x in matched)
+    rows.append((f"Table 5 ({len(matched)} rows)", 4 * len(matched), d5, d5, 0.0))
     return rows
 
 

@@ -82,8 +82,8 @@ def load():
     df["season"] = df.subsegment_id.str.split("-").str[1]
     for s in sorted(df.season.unique())[1:]:
         df[f"ssn_{s}"] = (df.season == s).astype(float)
-    # Industry dummies, reference = COMPUTER RELATED ("Technology"). The two pitches without a
-    # category get zeros on all dummies, i.e. they enter with the reference category.
+    # Industry dummies, reference = COMPUTER RELATED ("Technology"). Rare source categories
+    # are already folded into OTHER in industry_cat.
     for k in sorted(df.industry_cat.dropna().unique()):
         if k != "COMPUTER RELATED":
             df["ind_" + k.split()[0].split("/")[0].lower()] = (df.industry_cat == k).astype(float)

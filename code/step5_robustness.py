@@ -23,7 +23,7 @@ def add_measures(df):
     df["mission"] = z(df.mission_vs_commercial_axis)
     df["ask_stated"] = df.ask_usd.notna().astype(float)
     df["revenue_figure"] = df.any_revenue_figure.astype(float)
-    df["formal_style"] = z(df.Analytic)                       # LIWC-22 Analytic
+    df["formal_style"] = z(df.Analytic)                       # open Analytic score (Pennebaker et al., 2014)
     df["face_x_formal"] = df.face_energy * df.formal_style
     return df
 

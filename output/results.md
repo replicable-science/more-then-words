@@ -1,6 +1,6 @@
 # Results of this run
 
-Run on 2026-12-02 13:10; 166 seconds. All numbers are recomputed from `data/pitches.csv`.
+Run on 2026-12-02 14:22; 313 seconds. All numbers are recomputed from `data/pitches.csv`.
 
 ## 1. Check against the manuscript
 
@@ -187,7 +187,7 @@ Unrounded tables against the values behind the manuscript tables (max absolute d
 | Word vectors: low verbal enthusiasm | 0.24 (0.10), p = .018 | 0.51 | -0.11 | 39% | 457 (116) |
 | Facial arousal net of mouth opening | 0.24 (0.09), p = .009 | 0.41 | -0.12 | 23% | 457 (116) |
 | Adding content controls | 0.27 (0.10), p = .007 | 0.60 | 0.01 | 35% | 457 (116) |
-| Adding formal style x facial arousal | 0.34 (0.10), p < .001 | 0.71 | -0.03 | 35% | 457 (116) |
+| Adding formal style x facial arousal | 0.34 (0.10), p < .001 | 0.72 | -0.02 | 35% | 457 (116) |
 | Single active speaker only | 0.34 (0.12), p = .004 | 0.70 | -0.07 | 36% | 388 (116) |
 | Sparse controls (no industry, no season) | 0.27 (0.10), p = .005 | 0.67 | 0.06 | 62% | 457 (116) |
 

@@ -105,11 +105,13 @@ def run(df=None, quick=False):
     #     correlations corrected for attenuation with those alphas.
     th = {"face_energy": ["arousal_visual_norm_t1", "arousal_visual_norm_t2", "arousal_visual_norm_t3"],
           "voice_energy": ["arousal_vocal_norm_t1", "arousal_vocal_norm_t2", "arousal_vocal_norm_t3"],
-          "verbal_arousal": ["arousal_text_norm_t1", "arousal_text_norm_t2", "arousal_text_norm_t3"],
-          "joy_words": ["t1_nrc_joy", "t2_nrc_joy", "t3_nrc_joy"]}
+          "verbal_arousal": ["arousal_text_norm_t1", "arousal_text_norm_t2", "arousal_text_norm_t3"]}
     rel = {k: alpha(df[v].astype(float)) for k, v in th.items()}
     R["extra_alpha_thirds"] = rel
-    R["extra_jingle_disattenuated"] = {k: v[0] / np.sqrt(rel[k.split("|")[0]] * rel[k.split("|")[1]]) for k, v in R["jingle_r"].items()}
+    R["extra_jingle_disattenuated"] = {
+        k: v[0] / np.sqrt(rel[a] * rel[b])
+        for k, v in R["jingle_r"].items()
+        for a, b in [k.split("|")] if a in rel and b in rel}
     # (b) How large could the pruned effects be? 95% confidence intervals (log-odds per SD)
     R["extra_ci95"] = {}
     for m, c in [("M1", "joy"), ("M2", "smile"), ("M3", "pos_face"), ("M5", "pos_face_index"), ("M6", "pfi_x_neg")]:

@@ -32,7 +32,7 @@ The included run matches 83 of 83 reported numbers. The full list is in `output/
 
 | File | What it is |
 |---|---|
-| `data/pitches.csv` | 457 pitches. Outcomes, controls, and the measures the models use, including vocal dominance, verbal valence, and positive and negative thirds for Loughran–McDonald and VADER. `run_all.py` reads this file and does not rescore the transcripts. |
+| `data/pitches.csv` | 457 pitches. Outcomes, controls, and the measures the models use, including vocal dominance, verbal valence, and positive and negative thirds for Loughran–McDonald. `run_all.py` reads this file and does not rescore the transcripts. |
 | `data/transcripts.csv` | Transcript of each pitch. `run_all.py` reads this file for the examples. |
 | `data/presenter.csv` | Presenter id for each pitch. Two columns only. |
 | `data/inputs/mediaflow/per_frame/body_frames.parquet` | Frame-level face measures. Used only by `prep/build_face_measures.py`. Stored with Git LFS because of its size. |

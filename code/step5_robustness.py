@@ -16,6 +16,9 @@ def add_measures(df):
     df = df.copy()
     wins = lambda s: z(s.astype(float).clip(*s.astype(float).quantile([.01, .99])))
     df["neg_vader"], df["neg_lm"], df["neg_nrc"] = z(df.w_vader_neg), z(df.w_lm_neg), z(df.w_nrc_negative)
+    # These five columns, plus ask_usd and any_revenue_figure, are among the
+    # 40 measurement columns rebuilt by prep/rebuild_pitch_measures.py.
+    # run_all.py reads the stored values.
     df["low_enthusiasm"] = z(-df.verbal_enthusiasm_axis)     # word-vector axis, reversed
     df["face_net_mouth"] = z(df.face_artic_free)              # facial arousal net of mouth opening
     df["numbers"] = wins(df.numbers_per100)                   # content controls

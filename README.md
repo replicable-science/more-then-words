@@ -32,14 +32,18 @@ The included run matches 83 of 83 reported numbers. The full list is in `output/
 
 | File | What it is |
 |---|---|
-| `data/pitches.csv` | 457 pitches. Outcomes, controls, and the measures the models use, including vocal dominance, verbal valence, and positive and negative thirds for Loughran–McDonald. `run_all.py` reads this file and does not rescore the transcripts. |
+| `data/pitches.csv` | 457 pitches, the file `run_all.py` reads. It is `pitches_coded.csv` joined to `pitches_measures.csv` on `subsegment_id`. The models do not rescore the transcripts. |
+| `data/pitches_coded.csv` | The 11 columns that are not rebuilt from the recording: ids, the two outcomes, race, gender, founder count, dress, industry, the random half, and the speaker count. |
+| `data/pitches_measures.csv` | The other 40 columns. `prep/rebuild_pitch_measures.py` regenerates this file. |
 | `data/transcripts.csv` | Transcript of each pitch. `run_all.py` reads this file for the examples. |
 | `data/presenter.csv` | Presenter id for each pitch. Two columns only. |
-| `data/inputs/mediaflow/per_frame/body_frames.parquet` | Frame-level face measures. Used only by `prep/build_face_measures.py`. Stored with Git LFS because of its size. |
+| `data/inputs/mediaflow/per_frame/body_frames.parquet` | Frame-level face measures. Used by `prep/build_face_measures.py` and `prep/rebuild_pitch_measures.py`. Stored with Git LFS because of its size. |
 | `data/inputs/mediaflow/per_frame/voice_chunks.parquet` | Five-second voice scores: acoustics, and vocal valence, arousal, and dominance. Not read by `run_all.py`. |
 | `data/inputs/mediaflow/per_frame/voice_asr.csv` | Timestamped transcript segments. Each segment has the full VADER output and the 2018 Loughran–McDonald lists. `data/pitches.csv` keeps only the positive and negative scores the paper uses. |
 
 `python prep/build_face_measures.py` rebuilds joy, smile, and positive face from the frame table and checks them against `data/pitches.csv`. That file comes through Git LFS, so install Git LFS and run `git lfs pull` before this check. `python run_all.py` does not need it.
+
+`python prep/rebuild_pitch_measures.py` rebuilds those 40 columns from the frame table, the five-second voice scores, and the transcript, checks them against `data/pitches.csv`, and writes `data/pitches_measures.csv`. It leaves the coded file alone. `python prep/rebuild_pitch_measures.py --merge` joins `data/pitches_coded.csv` and `data/pitches_measures.csv` and writes `data/pitches.csv`. The rebuild needs spaCy `en_core_web_lg`, spaCy `en_core_web_sm`, `wordfreq`, and `vaderSentiment`, plus the two NRC lexicons (see `verbal/lexicons/README.md`). None of that is required for `python run_all.py`. The traction count treats the bare words "target", "amazon", "nike", and "crate" as retailers, so "target market" counts as distribution. `python prep/build_face_measures.py` checks the four face summaries on their own.
 
 The NRC word list is not included. The NRC scores used in the robustness rows are already in `data/pitches.csv`. The Loughran–McDonald counts in that file were computed from the 2018 master dictionary; the dictionary itself is not included. Download pages for both lists are in `verbal/lexicons/README.md`.
 

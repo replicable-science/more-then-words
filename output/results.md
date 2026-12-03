@@ -1,6 +1,6 @@
 # Results of this run
 
-Run on 2026-12-02 17:04; 164 seconds. All numbers are recomputed from `data/pitches.csv`.
+Run on 2026-12-03 11:10; 139 seconds. All numbers are recomputed from `data/pitches.csv`.
 
 ## 1. Check against the manuscript
 
@@ -184,9 +184,9 @@ Unrounded tables against the values behind the manuscript tables (max absolute d
 | Negative words: VADER | 0.50 (0.13), p < .001 | 0.87 | -0.29 | 38% | 457 (116) |
 | Negative words: NRC | 0.28 (0.10), p = .006 | 0.54 | -0.12 | 30% | 457 (116) |
 | Negative words: average of the three dictionaries | 0.40 (0.11), p < .001 | 0.76 | -0.21 | 36% | 457 (116) |
-| Word vectors: low verbal enthusiasm | 0.24 (0.10), p = .018 | 0.51 | -0.11 | 39% | 457 (116) |
+| Word vectors: low verbal enthusiasm | 0.25 (0.10), p = .017 | 0.52 | -0.11 | 39% | 457 (116) |
 | Facial arousal net of mouth opening | 0.24 (0.09), p = .010 | 0.41 | -0.12 | 23% | 457 (116) |
-| Adding content controls | 0.27 (0.10), p = .007 | 0.60 | 0.01 | 35% | 457 (116) |
+| Adding content controls | 0.27 (0.10), p = .008 | 0.61 | 0.02 | 35% | 457 (116) |
 | Adding formal style x facial arousal | 0.34 (0.10), p < .001 | 0.72 | -0.03 | 35% | 457 (116) |
 | Single active speaker only | 0.34 (0.12), p = .004 | 0.69 | -0.07 | 36% | 388 (116) |
 | Sparse controls (no industry, no season) | 0.27 (0.10), p = .005 | 0.67 | 0.06 | 62% | 457 (116) |

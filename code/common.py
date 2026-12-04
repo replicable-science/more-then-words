@@ -82,11 +82,20 @@ def load():
     df["season"] = df.subsegment_id.str.split("-").str[1]
     for s in sorted(df.season.unique())[1:]:
         df[f"ssn_{s}"] = (df.season == s).astype(float)
-    # Industry dummies, reference = COMPUTER RELATED ("Technology"). Rare source categories
-    # are already folded into OTHER in industry_cat.
-    for k in sorted(df.industry_cat.dropna().unique()):
-        if k != "COMPUTER RELATED":
-            df["ind_" + k.split()[0].split("/")[0].lower()] = (df.industry_cat == k).astype(float)
+    # Industry dummies. Reference = Computer Related (Technology in the paper).
+    groups = {
+        "Computer Related", "Consumer Related", "Medical/Health Related",
+        "Other Services and Manufacturing", "Other",
+    }
+    if set(df.industry_cat) != groups:
+        raise ValueError("industry_cat has an unexpected category")
+    for label, slug in (
+        ("Consumer Related", "consumer"),
+        ("Medical/Health Related", "medical"),
+        ("Other Services and Manufacturing", "other_services"),
+        ("Other", "other"),
+    ):
+        df[f"ind_{slug}"] = (df.industry_cat == label).astype(float)
     # Gender of the founder(s), reference = male
     for g in ["female", "mixed", "unknown"]:
         df[f"gen_{g}"] = (df.gender == g).astype(float)
@@ -94,7 +103,7 @@ def load():
 
 
 def controls(df, industry=True, seasons=True):
-    """The standard control set (21 terms): race, founders, speakers, dress, industry, gender, season."""
+    """The standard control set: race, founders, speakers, dress, industry, gender, season."""
     base = ["race", "founder_count", "n_active_speakers", "dress_formality"]
     ind = [c for c in df.columns if c.startswith("ind_")]
     gen = ["gen_female", "gen_mixed", "gen_unknown"]

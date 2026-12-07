@@ -52,26 +52,26 @@ def manuscript_checks(R):
     add(W, "Pitches, episodes", "457, 116", f"{s1['n']}, {s1['episodes']}")
     add(W, "Share funded", "34%", pc(s1["funding_rate"]))
     add(W, "Share with pitch success (second outcome)", "65%", pc(R["meta"]["pitch_success_rate"]))
-    add(W, "VADER and NRC correlations with Loughran-McDonald negative words", ".61 and .55", s5["_r_with_lm"])
+    add(W, "VADER and NRC correlations with Loughran-McDonald negative words", ".60 and .55", s5["_r_with_lm"])
     add(W, "Verbal arousal: alpha across thirds", ".45", r2(s3["extra_alpha_thirds"]["verbal_arousal"]))
     W = "Contradiction"
-    add(W, "Facial energy on average (Table 2, M2): b", "0.24", f2(s1["m2_face"][0]))
+    add(W, "Facial energy on average (Table 2, M2): b", "0.25", f2(s1["m2_face"][0]))
     add(W, "Facial energy on average (Table 2, M2): p", "= .06", p2(s1["m2_face"][2]))
-    add(W, "Negative words on average (Table 2, M2): b", "-0.27", f2(s1["m2_neg"][0]))
-    add(W, "Negative words on average (Table 2, M2): p", "= .014", p3(s1["m2_neg"][2]))
+    add(W, "Negative words on average (Table 2, M2): b", "-0.26", f2(s1["m2_neg"][0]))
+    add(W, "Negative words on average (Table 2, M2): p", "= .020", p3(s1["m2_neg"][2]))
     add(W, "Facial energy x negative words (Table 2, M3): b", "0.30", f2(s1["m3_face_x_neg"][0]))
-    add(W, "Facial energy x negative words (Table 2, M3): p", "= .002", pp(s1["m3_face_x_neg"][2]))
-    add(W, "Slope of facial energy, 90th pct of negative words: b", "0.64", f2(s1["face_slope_p90"][0]))
+    add(W, "Facial energy x negative words (Table 2, M3): p", "= .003", pp(s1["m3_face_x_neg"][2]))
+    add(W, "Slope of facial energy, 90th pct of negative words: b", "0.66", f2(s1["face_slope_p90"][0]))
     add(W, "Slope of facial energy, 90th pct: p", "< .001", pp(s1["face_slope_p90"][2]))
     add(W, "Predicted funding at 90th pct: calm, animated", "14%, 36%", f"{pc(s1['pred_p90_calm'])}, {pc(s1['pred_p90_animated'])}")
-    add(W, "Slope of facial energy, 10th pct: b", "-0.03", f2(s1["face_slope_p10"][0]))
-    add(W, "Slope of facial energy, 10th pct: p", "= .82", p2(s1["face_slope_p10"][2]))
-    add(W, "Predicted funding at 10th pct: calm, animated", "41%, 39%", f"{pc(s1['pred_p10_calm'])}, {pc(s1['pred_p10_animated'])}")
-    add(W, "Raw rates, most negative third: calm, animated", "22%, 36%", f"{pc(rr['many_calm']['rate'])}, {pc(rr['many_animated']['rate'])}")
-    add(W, "Raw rates, least negative third: calm, animated", "34%, 33%", f"{pc(rr['few_calm']['rate'])}, {pc(rr['few_animated']['rate'])}")
+    add(W, "Slope of facial energy, 10th pct: b", "-0.02", f2(s1["face_slope_p10"][0]))
+    add(W, "Slope of facial energy, 10th pct: p", "= .90", p2(s1["face_slope_p10"][2]))
+    add(W, "Predicted funding at 10th pct: calm, animated", "40%, 39%", f"{pc(s1['pred_p10_calm'])}, {pc(s1['pred_p10_animated'])}")
+    add(W, "Raw rates, most negative third: calm, animated", "20%, 37%", f"{pc(rr['many_calm']['rate'])}, {pc(rr['many_animated']['rate'])}")
+    add(W, "Raw rates, least negative third: calm, animated", "31%, 37%", f"{pc(rr['few_calm']['rate'])}, {pc(rr['few_animated']['rate'])}")
     add(W, "Slope of negative words, calm face: b", "-0.68", f2(s1["neg_slope_calm"][0]))
     add(W, "Slope of negative words, calm face: p", "< .001", pp(s1["neg_slope_calm"][2]))
-    add(W, "Calm face, few to many negative words", "41% to 14%", f"{pc(s1['pred_p10_calm'])} to {pc(s1['pred_p90_calm'])}")
+    add(W, "Calm face, few to many negative words", "40% to 14%", f"{pc(s1['pred_p10_calm'])} to {pc(s1['pred_p90_calm'])}")
     add(W, "Slope of negative words, animated face: b", "-0.07", f2(s1["neg_slope_animated"][0]))
     add(W, "Slope of negative words, animated face: p", "= .58", p2(s1["neg_slope_animated"][2]))
     add(W, "Animated face, few to many negative words", "39% to 36%", f"{pc(s1['pred_animated_few_neg'])} to {pc(s1['pred_animated_many_neg'])}")
@@ -80,30 +80,30 @@ def manuscript_checks(R):
            "Facial arousal net of mouth opening", "Adding content controls"]
     maxp = max(t5[k]["p"] for k in rob)
     add(W, "Interaction holds in the ten checks listed in the text (Table 5)", "all p < .05", "all p < .05" if maxp < .05 else f"max p {p3(maxp)}")
-    add(W, "Facial energy x positive words (Table 2, M4)", "-0.05, p = .59", f"{f2(s1['m4_face_x_pos'][0])}, p {p2(s1['m4_face_x_pos'][2])}")
+    add(W, "Facial energy x positive words (Table 2, M4)", "-0.07, p = .55", f"{f2(s1['m4_face_x_pos'][0])}, p {p2(s1['m4_face_x_pos'][2])}")
     m5 = s1["table2"]["M5"]
-    add(W, "Facial energy x negative words (Table 2, M5)", "0.31, p = .004",
+    add(W, "Facial energy x negative words (Table 2, M5)", "0.31, p = .006",
         f"{f2(m5['params']['face_x_neg'])}, p {pp(m5['p']['face_x_neg'])}")
-    add(W, "Vocal energy x negative words (Table 2, M5)", "-0.11, p = .13", f"{f2(s1['m5_voice_x_neg'][0])}, p {p2(s1['m5_voice_x_neg'][2])}")
-    add(W, "Verbal arousal x negative words (Table 2, M5)", "0.07, p = .52", f"{f2(s1['m5_verbal_x_neg'][0])}, p {p2(s1['m5_verbal_x_neg'][2])}")
-    add(W, "Positive-face index x negative words (Table 4, M6)", "-0.02, p = .87", f"{f2(s3['index_x_neg'][0])}, p {p2(s3['index_x_neg'][2])}")
+    add(W, "Vocal energy x negative words (Table 2, M5)", "-0.13, p = .09", f"{f2(s1['m5_voice_x_neg'][0])}, p {p2(s1['m5_voice_x_neg'][2])}")
+    add(W, "Verbal arousal x negative words (Table 2, M5)", "0.08, p = .50", f"{f2(s1['m5_verbal_x_neg'][0])}, p {p2(s1['m5_verbal_x_neg'][2])}")
+    add(W, "Positive-face index x negative words (Table 4, M6)", "-0.01, p = .89", f"{f2(s3['index_x_neg'][0])}, p {p2(s3['index_x_neg'][2])}")
     W = "Unbounded Scope"
     jn = s2["jn"]
-    add(W, "Johnson-Neyman threshold (percentile of negative words)", "65th", ordp(jn["threshold_pct"]))
-    add(W, "Share of pitches in which passion pays significantly", "35%", pc(jn["share_positive"]))
+    add(W, "Johnson-Neyman threshold (percentile of negative words)", "67th", ordp(jn["threshold_pct"]))
+    add(W, "Share of pitches in which passion pays significantly", "33%", pc(jn["share_positive"]))
     add(W, "Share in which passion costs significantly", "0%", pc(jn["share_negative"]))
     a, b = s2["above_threshold"], s2["below_threshold"]
-    add(W, "Beyond the threshold: calm, animated", "19%, 38%", f"{pc(a['pred_calm'])}, {pc(a['pred_animated'])}")
+    add(W, "Beyond the threshold: calm, animated", "18%, 38%", f"{pc(a['pred_calm'])}, {pc(a['pred_animated'])}")
     add(W, "Below the threshold: calm, animated", "35%, 38%", f"{pc(b['pred_calm'])}, {pc(b['pred_animated'])}")
     bs = s2["bootstrap"]
-    add(W, "Bootstrap samples", "991", f"{int(bs['reps'])}", True)
-    add(W, "Bootstrap samples with no region where passion pays", "6%", pc(bs["no_region_share"]), True)
-    add(W, "Bootstrap: 95% interval of the interaction", "0.12 to 0.56", f"{f2(bs['coef_lo'])} to {f2(bs['coef_hi'])}", True)
-    add(W, "Bootstrap: threshold between percentiles", "38th and 90th", f"{ordp(bs['thr_pct_lo'])} and {ordp(bs['thr_pct_hi'])}", True)
+    add(W, "Bootstrap samples", "987", f"{int(bs['reps'])}", True)
+    add(W, "Bootstrap samples with no region where passion pays", "7%", pc(bs["no_region_share"]), True)
+    add(W, "Bootstrap: 95% interval of the interaction", "0.09 to 0.59", f"{f2(bs['coef_lo'])} to {f2(bs['coef_hi'])}", True)
+    add(W, "Bootstrap: threshold between percentiles", "40th and 91st", f"{ordp(bs['thr_pct_lo'])} and {ordp(bs['thr_pct_hi'])}", True)
     sub = s2["subsets"]
-    for k, rep in [("100", "21%"), ("150", "32%"), ("230", "62%"), ("300", "80%")]:
+    for k, rep in [("100", "20%"), ("150", "25%"), ("230", "55%"), ("300", "76%")]:
         add(W, f"Subsets of about {k} pitches: interaction significant in", rep, pc(sub[k]["share_significant"]), True)
-    add(W, "Region in which passion pays, random halves A and B", "20% and 34%", f"{pc(s2['half_A']['jn_share'])} and {pc(s2['half_B']['jn_share'])}")
+    add(W, "Region in which passion pays, random halves A and B", "17% and 31%", f"{pc(s2['half_A']['jn_share'])} and {pc(s2['half_B']['jn_share'])}")
     W = "Redundancy"
     jr, gr = s3["jingle_r"], s3["jangle_r"]
     add(W, "Jingle: facial energy with vocal energy", ".12", r2(jr["face_energy|voice_energy"][0]))
@@ -132,20 +132,20 @@ def manuscript_checks(R):
     add(W, "Joy, smile, and positive face beyond their index", "chi2(2) = 3.94, p = .14",
         f"chi2({flr['df']}) = {f2(flr['chi2'])}, p {p2(flr['p'])}")
     pb, pse, ppv = s3["pooled_interaction"]
-    add(W, "Pooled energy x negative words, b and SE", "0.15, 0.09", f"{f2(pb)}, {f2(pse)}")
-    add(W, "Pooled energy x negative words, p", "= .11", p2(ppv))
+    add(W, "Pooled energy x negative words, b and SE", "0.14, 0.09", f"{f2(pb)}, {f2(pse)}")
+    add(W, "Pooled energy x negative words, p", "= .13", p2(ppv))
     plr = s3["pooled_lr"]
-    add(W, "Channels apart versus pooled", "chi2(2) = 7.56, p = .023",
+    add(W, "Channels apart versus pooled", "chi2(2) = 8.17, p = .017",
         f"chi2({plr['df']}) = {f2(plr['chi2'])}, p {p3(plr['p'])}")
     vb, vse, vpv = s3["verbal_index"]
     add(W, "Verbal positivity index, b and SE", "0.09, 0.10", f"{f2(vb)}, {f2(vse)}")
-    add(W, "Verbal positivity index, p", "= .38", p2(vpv))
+    add(W, "Verbal positivity index, p", "= .35", p2(vpv))
     vlr = s3["verbal_beyond_index"]
-    add(W, "Five verbal measures beyond their index", "chi2(4) = 4.64, p = .33",
+    add(W, "Five verbal measures beyond their index", "chi2(4) = 3.98, p = .41",
         f"chi2({vlr['df']}) = {f2(vlr['chi2'])}, p {p2(vlr['p'])}")
     W = "Programmatic Account"
     pr = s4["prsq"]
-    add(W, "McFadden pseudo R2: controls, + six cues, + joint term", ".042, .066, .079", ", ".join(r3(pr[k]) for k in ["controls", "single", "joint"]))
+    add(W, "McFadden pseudo R2: controls, + six cues, + joint term", ".042, .064, .078", ", ".join(r3(pr[k]) for k in ["controls", "single", "joint"]))
     gain, cues = pr["joint"] - pr["single"], pr["single"] - pr["controls"]
     fifths = "about three fifths" if abs(gain / cues - 0.6) <= 0.05 else f"{r3(gain)} against {r3(cues)}"
     add(W, "Gain in pseudo R2: joint term against six cues", "about three fifths", fifths)

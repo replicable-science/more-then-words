@@ -24,7 +24,7 @@ Use statsmodels 0.15 or newer. Version 0.14 drops a few small-sample fits, which
 
 ## What the check compares
 
-`run_all.py` compares each printed number with the manuscript and compares the unrounded coefficients with `reference/manuscript_tables.json`. The main result is facial energy × Loughran–McDonald negative words: b = 0.30 (SE 0.10), p = .002 (Table 2, Model 3). Negative words in that model are the Loughran–McDonald list alone. VADER and the three-dictionary average appear only as robustness rows.
+`run_all.py` compares each printed number with the manuscript and compares the unrounded coefficients with `reference/manuscript_tables.json`. The main result is facial energy × Loughran–McDonald negative words: b = 0.30 (SE 0.10), p = .003 (Table 2, Model 3). Negative words in that model are the Loughran–McDonald list alone. VADER and the three-dictionary average appear only as robustness rows.
 
 The included run matches 69 of 69 reported numbers. The full list is in `output/results.md`.
 
@@ -39,7 +39,7 @@ The included run matches 69 of 69 reported numbers. The full list is in `output/
 | `data/presenter.csv` | Presenter id for each pitch. Two columns only. |
 | `data/inputs/mediaflow/per_frame/body_frames.parquet` | Frame-level face measures. Used by `prep/build_face_measures.py` and `prep/rebuild_pitch_measures.py`. Stored with Git LFS because of its size. |
 | `data/inputs/mediaflow/per_frame/voice_chunks.parquet` | Five-second voice scores: acoustics, and vocal valence, arousal, and dominance. Not read by `run_all.py`. |
-| `data/inputs/mediaflow/per_frame/voice_asr.csv` | Timestamped transcript segments. Each segment has the full VADER output and the 2018 Loughran–McDonald lists. `data/pitches.csv` keeps only the positive and negative scores the paper uses. |
+| `data/inputs/mediaflow/per_frame/voice_asr.csv` | Timestamped transcript segments. Each segment has the full VADER output. The Loughran–McDonald positive and negative counts are from the 1993–2025 dictionary. `data/pitches.csv` keeps only the positive and negative scores the paper uses. |
 
 `python prep/build_face_measures.py` rebuilds joy, smile, and positive face from the frame table and checks them against `data/pitches.csv`. That file comes through Git LFS, so install Git LFS and run `git lfs pull` before this check. `python run_all.py` does not need it.
 
@@ -47,7 +47,7 @@ The included run matches 69 of 69 reported numbers. The full list is in `output/
 
 `python prep/word_clock.py` times the methods paragraph: a problem word at about 20 seconds, a business-case term at about 40, and market, traction, and money inside that stretch. Pass `--lm` with the Loughran–McDonald file for the problem-word times. The 0.80 standard-deviation drop is read from the stored third counts and does not need that file.
 
-The NRC word list is not included. The NRC scores used in the robustness rows are already in `data/pitches.csv`. The Loughran–McDonald counts in that file were computed from the 2018 master dictionary; the dictionary itself is not included. Download pages for both lists are in `verbal/lexicons/README.md`.
+The NRC word list is not included. The NRC scores used in the robustness rows are already in `data/pitches.csv`. The Loughran–McDonald counts in that file were computed from the 1993–2025 master dictionary on the Notre Dame page. A token counts when its word form is on the list, and otherwise when its lemma is. The dictionary itself is not included. Download pages for both lists are in `verbal/lexicons/README.md`.
 
 ## What lines up with the manuscript
 

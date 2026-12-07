@@ -7,11 +7,12 @@ word times. The rise or fall is the change in the hit rate, divided by the
 standard deviation of the whole-pitch hit rate.
 
     python prep/word_clock.py
-    python prep/word_clock.py --lm path/to/LoughranMcDonald_MasterDictionary_2018.csv
+    python prep/word_clock.py --lm path/to/Loughran-McDonald_MasterDictionary_1993-2025.csv
 
 The business-case lists are the words named in the paragraph. Problem-word
-times use the 2018 Loughran-McDonald negative list, without the four disrupt
-forms. That dictionary is not in this package (see verbal/lexicons/README.md).
+times use the Loughran-McDonald negative list, without the four disrupt
+forms. The manuscript counts use the 1993-2025 file. That dictionary is not
+in this package (see verbal/lexicons/README.md).
 The 0.80 drop is separate: it is read from w_lm_neg_t1 and w_lm_neg_t3.
 """
 import argparse

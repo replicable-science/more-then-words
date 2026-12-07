@@ -45,6 +45,8 @@ The included run matches 69 of 69 reported numbers. The full list is in `output/
 
 `python prep/rebuild_pitch_measures.py` rebuilds those 40 columns from the frame table, the five-second voice scores, and the transcript, checks them against `data/pitches.csv`, and writes `data/pitches_measures.csv`. It leaves the coded file alone. `python prep/rebuild_pitch_measures.py --merge` joins `data/pitches_coded.csv` and `data/pitches_measures.csv` and writes `data/pitches.csv`. The rebuild needs spaCy `en_core_web_lg`, spaCy `en_core_web_sm`, `wordfreq`, and `vaderSentiment`, plus the two NRC lexicons (see `verbal/lexicons/README.md`). None of that is required for `python run_all.py`. The traction count treats the bare words "target", "amazon", "nike", and "crate" as retailers, so "target market" counts as distribution. `python prep/build_face_measures.py` checks the four face summaries on their own.
 
+`python prep/word_clock.py` times the methods paragraph: a problem word at about 20 seconds, a business-case term at about 40, and market, traction, and money inside that stretch. Pass `--lm` with the Loughran–McDonald file for the problem-word times. The 0.80 standard-deviation drop is read from the stored third counts and does not need that file.
+
 The NRC word list is not included. The NRC scores used in the robustness rows are already in `data/pitches.csv`. The Loughran–McDonald counts in that file were computed from the 2018 master dictionary; the dictionary itself is not included. Download pages for both lists are in `verbal/lexicons/README.md`.
 
 ## What lines up with the manuscript

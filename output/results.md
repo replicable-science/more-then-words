@@ -1,6 +1,6 @@
 # Results of this run
 
-Run on 2026-12-07 14:26; 179 seconds. All numbers are recomputed from `data/pitches.csv`.
+Run on 2026-12-07 16:14; 125 seconds. All numbers are recomputed from `data/pitches.csv`.
 
 ## 1. Check against the manuscript
 
@@ -44,12 +44,12 @@ Run on 2026-12-07 14:26; 179 seconds. All numbers are recomputed from `data/pitc
 | Unbounded Scope | Share in which passion costs significantly | 0% | 0% | yes |
 | Unbounded Scope | Beyond the threshold: calm, animated | 18%, 38% | 18%, 38% | yes |
 | Unbounded Scope | Below the threshold: calm, animated | 35%, 38% | 35%, 38% | yes |
-| Unbounded Scope | Bootstrap samples | 987 | 987 | yes |
+| Unbounded Scope | Bootstrap samples | 1000 | 1000 | yes |
 | Unbounded Scope | Bootstrap samples with no region where passion pays | 7% | 7% | yes |
 | Unbounded Scope | Bootstrap: 95% interval of the interaction | 0.09 to 0.59 | 0.09 to 0.59 | yes |
-| Unbounded Scope | Bootstrap: threshold between percentiles | 40th and 91st | 40th and 91st | yes |
+| Unbounded Scope | Bootstrap: threshold between percentiles | 40th and 90th | 40th and 90th | yes |
 | Unbounded Scope | Subsets of about 100 pitches: interaction significant in | 20% | 20% | yes |
-| Unbounded Scope | Subsets of about 150 pitches: interaction significant in | 25% | 25% | yes |
+| Unbounded Scope | Subsets of about 150 pitches: interaction significant in | 27% | 27% | yes |
 | Unbounded Scope | Subsets of about 230 pitches: interaction significant in | 55% | 55% | yes |
 | Unbounded Scope | Subsets of about 300 pitches: interaction significant in | 76% | 76% | yes |
 | Unbounded Scope | Region in which passion pays, random halves A and B | 17% and 31% | 17% and 31% | yes |
@@ -82,28 +82,28 @@ Unrounded tables against the values behind the manuscript tables (max absolute d
 
 | Table, model | Terms | Coefficients | SEs | Log likelihood |
 |---|---|---|---|---|
-| Table 2 M1 | 22 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 2 M2 | 25 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 2 M3 | 26 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 2 M4 | 28 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 2 M5 | 29 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M1 | 23 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M2 | 23 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M3 | 23 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M4 | 25 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M5 | 25 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 4, Panel B M6 | 28 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 6 controls | 22 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 6 single | 28 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 6 joint | 29 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| Table 5 (13 rows) | 52 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
+| Table 2 M1 | 22 | 2.8e-15 | 1.8e-14 | 0.0e+00 |
+| Table 2 M2 | 25 | 2.2e-15 | 1.0e-14 | 0.0e+00 |
+| Table 2 M3 | 26 | 5.0e-16 | 1.1e-14 | 0.0e+00 |
+| Table 2 M4 | 28 | 4.4e-16 | 3.2e-15 | 0.0e+00 |
+| Table 2 M5 | 29 | 4.7e-16 | 9.2e-15 | 0.0e+00 |
+| Table 4, Panel B M1 | 23 | 5.8e-16 | 1.2e-14 | 0.0e+00 |
+| Table 4, Panel B M2 | 23 | 1.7e-15 | 9.9e-15 | 0.0e+00 |
+| Table 4, Panel B M3 | 23 | 6.5e-16 | 1.6e-15 | 0.0e+00 |
+| Table 4, Panel B M4 | 25 | 1.6e-15 | 1.4e-14 | 0.0e+00 |
+| Table 4, Panel B M5 | 25 | 1.0e-15 | 9.9e-15 | 0.0e+00 |
+| Table 4, Panel B M6 | 28 | 6.7e-16 | 4.3e-15 | 0.0e+00 |
+| Table 6 controls | 22 | 2.8e-15 | 1.8e-14 | 0.0e+00 |
+| Table 6 single | 28 | 4.7e-16 | 6.0e-15 | 5.7e-14 |
+| Table 6 joint | 29 | 1.1e-15 | 6.4e-15 | 5.7e-14 |
+| Table 5 (13 rows) | 52 | 3.4e-10 | 3.4e-10 | 0.0e+00 |
 
 ## 2. Additional checks (not reported as manuscript numbers)
 
 - **Zero crossing vs. significance threshold.** The estimated slope of facial energy turns positive at the 40th percentile of negative words; it becomes significant (Johnson-Neyman) at the 67th.
 - **Boundary on the probability scale.** The 95% simulation band of the funding gain excludes zero from the 68th percentile on (log-odds scale: 67th).
-- **Bootstrap draws without a region.** In 7% of the 987 bootstrap draws, passion pays significantly nowhere; the 40th-to-91st interval for the threshold refers to the other draws. Median share of pitches in the region: 33% (95% interval 0% to 64%).
-- **Small subsets and separation.** Logit fits that did not converge or have a coefficient beyond 10 in absolute value (a dummy perfectly predicts funding), out of 400 subsets each: about 100 pitches 322; about 150 pitches 213; about 230 pitches 82; about 300 pitches 14. Share significant among the clean fits only: 18%, 28%, 55%, 75% (all fits: 20%, 25%, 55%, 76%). Older statsmodels versions (0.14) stop with an error on some of these fits and drop them, which moves two of the all-fits shares by one point. Bootstrap draws that did not converge: 50 of 987; both random-half fits converged: yes.
+- **Bootstrap draws without a region.** In 7% of the 1,000 bootstrap draws, passion pays significantly nowhere; the 40th-to-90th interval for the threshold refers to the other draws. Median share of pitches in the region: 33% (95% interval 0% to 64%).
+- **Small subsets and separation.** Logit fits that did not converge or have a coefficient beyond 10 in absolute value (a dummy perfectly predicts funding), out of 400 subsets each: about 100 pitches 322; about 150 pitches 213; about 230 pitches 82; about 300 pitches 14. Share significant among the clean fits only: 18%, 28%, 55%, 75% (all fits: 20%, 27%, 55%, 76%). These numbers are from statsmodels 0.15.0. Version 0.14.2 drops some of these fits, which changes the bootstrap count, the threshold interval, and the share for subsets of about 150 pitches. Bootstrap draws that did not converge: 63 of 1,000; both random-half fits converged: yes.
 - **Resolution in time.** Facial energy measured in each third of the pitch, times negative words: first third b = 0.30 (0.10), p = .003; second third b = 0.25 (0.10), p = .012; last third b = 0.27 (0.10), p = .007. Facial energy correlates .79, .77, .78 across thirds.
 - **Is the jingle just unreliability?** Alpha across thirds: facial energy .91, vocal energy .95, verbal arousal .45. Jingle correlations corrected for attenuation: facial energy with vocal energy .13.
 - **How large could the pruned effects be?** 95% confidence intervals (log-odds per SD): joy [-0.20, 0.20]; smile [-0.18, 0.30]; positive face [-0.08, 0.37]; positive-face index [-0.16, 0.29]; index x negative words [-0.20, 0.18].

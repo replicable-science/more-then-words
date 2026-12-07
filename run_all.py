@@ -96,12 +96,12 @@ def manuscript_checks(R):
     add(W, "Beyond the threshold: calm, animated", "18%, 38%", f"{pc(a['pred_calm'])}, {pc(a['pred_animated'])}")
     add(W, "Below the threshold: calm, animated", "35%, 38%", f"{pc(b['pred_calm'])}, {pc(b['pred_animated'])}")
     bs = s2["bootstrap"]
-    add(W, "Bootstrap samples", "987", f"{int(bs['reps'])}", True)
+    add(W, "Bootstrap samples", "1000", f"{int(bs['reps'])}", True)
     add(W, "Bootstrap samples with no region where passion pays", "7%", pc(bs["no_region_share"]), True)
     add(W, "Bootstrap: 95% interval of the interaction", "0.09 to 0.59", f"{f2(bs['coef_lo'])} to {f2(bs['coef_hi'])}", True)
-    add(W, "Bootstrap: threshold between percentiles", "40th and 91st", f"{ordp(bs['thr_pct_lo'])} and {ordp(bs['thr_pct_hi'])}", True)
+    add(W, "Bootstrap: threshold between percentiles", "40th and 90th", f"{ordp(bs['thr_pct_lo'])} and {ordp(bs['thr_pct_hi'])}", True)
     sub = s2["subsets"]
-    for k, rep in [("100", "20%"), ("150", "25%"), ("230", "55%"), ("300", "76%")]:
+    for k, rep in [("100", "20%"), ("150", "27%"), ("230", "55%"), ("300", "76%")]:
         add(W, f"Subsets of about {k} pitches: interaction significant in", rep, pc(sub[k]["share_significant"]), True)
     add(W, "Region in which passion pays, random halves A and B", "17% and 31%", f"{pc(s2['half_A']['jn_share'])} and {pc(s2['half_B']['jn_share'])}")
     W = "Redundancy"
@@ -215,8 +215,8 @@ def write_markdown(R, checks, tables, quick):
           + "; ".join(f"about {k} pitches {v['not_converged'] + v['failed']}" for k, v in s2["subsets"].items())
           + ". Share significant among the clean fits only: "
           + ", ".join(f"{pc(v['share_significant_converged'])}" for v in s2["subsets"].values())
-          + f" (all fits: {', '.join(pc(v['share_significant']) for v in s2['subsets'].values())}). Older statsmodels versions (0.14) "
-          "stop with an error on some of these fits and drop them, which moves two of the all-fits shares by one point. "
+          + f" (all fits: {', '.join(pc(v['share_significant']) for v in s2['subsets'].values())}). These numbers are from statsmodels 0.15.0. "
+          "Version 0.14.2 drops some of these fits, which changes the bootstrap count, the threshold interval, and the share for subsets of about 150 pitches. "
           f"Bootstrap draws that did not converge: {s2['bootstrap']['not_converged']} of {s2['bootstrap']['reps']:,}; "
           f"both random-half fits converged: {'yes' if s2['half_A']['converged'] and s2['half_B']['converged'] else 'no'}.",
           "- **Resolution in time.** Facial energy measured in each third of the pitch, times negative words: "

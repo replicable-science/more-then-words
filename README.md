@@ -20,7 +20,7 @@ python run_all.py
 
 `python run_all.py --quick` uses fewer repetitions and skips the checks that depend on them. A full run takes a few minutes and writes `output/results.md`, `output/results.json`, and `output/figures/`. The `output/` folder already in this package is that reference run. Running the script replaces it.
 
-Use statsmodels 0.15 or newer. Version 0.14 drops a few small-sample fits, which moves two of the subset shares in Table 3, Panel C, by one point.
+Use statsmodels 0.15.0, the only version named in `requirements.txt`. The manuscript and the included output were produced with that version. Version 0.14.2 drops some small-sample fits, which changes the bootstrap count, the threshold interval, and the share for subsets of about 150 pitches.
 
 ## What the check compares
 

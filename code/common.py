@@ -225,7 +225,7 @@ def fp(p):
 
 
 def fb(b, se=None, p=None, nd=2):
-    """Coefficient string in the form used in the manuscript, for example '0.31 (0.10), p = .002'."""
+    """Coefficient string in the form used in the manuscript, for example '0.30 (0.10), p = .002'."""
     s = f"{rhu(b, nd):.{nd}f}"
     if se is not None:
         s += f" ({rhu(se, nd):.{nd}f})"

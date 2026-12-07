@@ -24,9 +24,9 @@ Use statsmodels 0.15 or newer. Version 0.14 drops a few small-sample fits, which
 
 ## What the check compares
 
-`run_all.py` compares each printed number with the manuscript and compares the unrounded coefficients with `reference/manuscript_tables.json`. The main result is facial energy × Loughran–McDonald negative words: b = 0.31 (SE 0.10), p = .002 (Table 2, Model 3). Negative words in that model are the Loughran–McDonald list alone. VADER and the three-dictionary average appear only as robustness rows.
+`run_all.py` compares each printed number with the manuscript and compares the unrounded coefficients with `reference/manuscript_tables.json`. The main result is facial energy × Loughran–McDonald negative words: b = 0.30 (SE 0.10), p = .002 (Table 2, Model 3). Negative words in that model are the Loughran–McDonald list alone. VADER and the three-dictionary average appear only as robustness rows.
 
-The included run matches 83 of 83 reported numbers. The full list is in `output/results.md`.
+The included run matches 69 of 69 reported numbers. The full list is in `output/results.md`.
 
 ## Data
 
@@ -47,14 +47,6 @@ The included run matches 83 of 83 reported numbers. The full list is in `output/
 
 The NRC word list is not included. The NRC scores used in the robustness rows are already in `data/pitches.csv`. The Loughran–McDonald counts in that file were computed from the 2018 master dictionary; the dictionary itself is not included. Download pages for both lists are in `verbal/lexicons/README.md`.
 
-## Optional: rebuild word features
-
-`python run_all.py` does not need this. `verbal/build_verbal_features.py` rebuilds word features from the transcript segments. It needs spaCy (`en_core_web_sm`), vaderSentiment, and empath, which are not in `requirements.txt`. Loughran–McDonald and the NRC lists are not in the package; put your own copies in `verbal/lexicons/` (see `verbal/lexicons/README.md`). A missing list is skipped.
-
-```bash
-python verbal/build_verbal_features.py --replication . --lexicons verbal/lexicons --out verbal/out
-```
-
 ## What lines up with the manuscript
 
 | Manuscript | This package |
@@ -65,21 +57,21 @@ python verbal/build_verbal_features.py --replication . --lexicons verbal/lexicon
 | Table 5, robustness | `code/step5_robustness.py` |
 | Table 6, what the joint term adds | `code/step4_ladder.py` |
 | Figure 2 | `figures/figure2.png` |
-| Figure 3 | `figures/figure3.png` |
-| Figure 4 | `figures/figure4.png` |
-| Figure 5 | `figures/figure5.png` |
+| Figure 3 | `output/figures/graph1_reconciliation.png` |
+| Figure 4 | `output/figures/graph2_boundary.png` |
+| Figure 5 | `output/figures/graph3_pruning.png` |
 
-The files in `figures/` are the images from the manuscript. Figure 1 is a drawing format this page cannot display. `python run_all.py` also writes its own graphs to `output/figures/`. Those are not the manuscript images.
+`figures/figure2.png` is the methods diagram from the manuscript. The code does not redraw it. Figure 1 is a drawing format this page cannot display. `python run_all.py` writes Figures 3, 4, and 5 to `output/figures/`.
 
 ## Manuscript figures
 
 ![Figure 2 from the manuscript](figures/figure2.png)
 
-![Figure 3 from the manuscript](figures/figure3.png)
+![Figure 3 from the manuscript](output/figures/graph1_reconciliation.png)
 
-![Figure 4 from the manuscript](figures/figure4.png)
+![Figure 4 from the manuscript](output/figures/graph2_boundary.png)
 
-![Figure 5 from the manuscript](figures/figure5.png)
+![Figure 5 from the manuscript](output/figures/graph3_pruning.png)
 
 ## Layout
 
